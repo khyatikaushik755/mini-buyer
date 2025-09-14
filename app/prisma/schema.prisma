@@ -1,0 +1,30 @@
+model Buyer {
+  id          String         @id @default(cuid())
+  fullName    String
+  email       String?
+  phone       String
+  city        String
+  propertyType String
+  bhk         String?
+  purpose     String
+  budgetMin   Int?
+  budgetMax   Int?
+  timeline    String
+  source      String
+  notes       String?
+  tags        String?
+  status      String?        @default("New")
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  histories   BuyerHistory[]
+}
+
+model BuyerHistory {
+  id        String   @id @default(cuid())
+  buyerId   String
+  buyer     Buyer    @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  changedBy String
+  changedAt DateTime @default(now())
+  diff      Json
+}
